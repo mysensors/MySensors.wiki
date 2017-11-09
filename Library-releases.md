@@ -58,10 +58,10 @@
     **Note: This merge should be a "Rebase and merge"**
 
 11. Draft a new release on GitHub [here](https://github.com/mysensors/MySensors/releases/new).
-   Pick a tag name that matches the release and target 'master'. E.g. 2.2.0 @ master.
+    Pick a tag name that matches the release and target 'master'. E.g. 2.2.0 @ master.
 
-   Set the title to the same as the tag.
+    Set the title to the same as the tag.
 
-   Paste the changelog provided by Jenkins.
+    Paste the changelog provided by Jenkins.
 
-   When satisfied, publish the release and make an announcement on the [forum](https://forum.mysensors.org/category/11/announcements).
+    When satisfied, publish the release and make an announcement on the [forum](https://forum.mysensors.org/category/11/announcements).
