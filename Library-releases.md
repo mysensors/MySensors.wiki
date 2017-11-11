@@ -34,7 +34,7 @@
 
    `new_release=2.2.0` (change this)
 
-   `old_release=2.2.0-rc.1` (change this)
+   `old_release=$(grep version library.properties | cut -f2 -d=)`
 
    `sed -i "s/$old_release/$new_release/" library.json library.properties README.md`
 
