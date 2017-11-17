@@ -66,6 +66,8 @@
 
     Set the title to the same as the tag.
 
+    Add some relevant release notes (highlight significant changes).
+
     Paste the changelog provided by Jenkins.
 
     When satisfied, publish the release and make an announcement on the [forum](https://forum.mysensors.org/category/11/announcements).
