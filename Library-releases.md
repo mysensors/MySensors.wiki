@@ -71,3 +71,5 @@
     Paste the changelog provided by Jenkins.
 
     When satisfied, publish the release and make an announcement on the [forum](https://forum.mysensors.org/category/11/announcements).
+
+    A list of contributors can be generated with `git log 2.1.1...HEAD --format="%aN" | sort | uniq -c` where 2.1.1 is the tag for the last release.
