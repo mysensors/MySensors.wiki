@@ -12,25 +12,13 @@
 
 3. Merge everything on `development` to a new branch named 'release':
 
-   `git checkout remotes/upstream/development`
-
-   `git checkout -b tmp`
-
-   `git merge -s ours remotes/upstream/master`
-
    `git checkout remotes/upstream/master`
 
    `git checkout -b release`
 
-   `git merge tmp`
+   `git merge remotes/upstream/development --ff-only`
 
-   `git branch -D tmp`
-
-4. Validate that the release branch is identical to the development branch:
-
-   `git diff remotes/upstream/development`
-
-5. Update version info:
+4. Update version info:
 
    `new_release=2.2.0` (change this)
 
@@ -46,9 +34,9 @@
 
    `git diff`
 
-7. Commit the changes as an amend to the merge commit:
+7. Commit the changes:
 
-   `git commit -am "MySensors $new_release release" --amend`
+   `git commit -am "MySensors $new_release release"`
 
 8. Push the merge commit to origin:
 
