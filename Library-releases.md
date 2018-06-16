@@ -30,26 +30,26 @@
 
    `sed -i "s/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x[0-9A-FX][0-9A-FX]/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0xFF/" core/Version.h`
 
-6. Validate that the version has changed in all files:
+5. Validate that the version has changed in all files:
 
    `git diff`
 
-7. Commit the changes:
+6. Commit the changes:
 
    `git commit -am "MySensors $new_release release"`
 
-8. Push the merge commit to origin:
+7. Push the merge commit to origin:
 
    `git push upstream HEAD:release`
 
-9. On GitHub, create a pull request from the release branch and make sure it targets _master_ (_development_ is the default).
+8. On GitHub, create a pull request from the release branch and make sure it targets _master_ (_development_ is the default).
 
-10. Wait for Jenkins to finish building. Jenkins will create a copy+paste friendly changelog when validating the pull request. You can get it by clicking the **Details** link next to the **Toll gate (Release changelog)** status checkpoint.
+9. Wait for Jenkins to finish building. Jenkins will create a copy+paste friendly changelog when validating the pull request. You can get it by clicking the **Details** link next to the **Toll gate (Release changelog)** status checkpoint.
 
-11. Once Jenkins finishes validating the pull request, and reviewers approve, ask for the pull request to be merged.
+10. Once Jenkins finishes validating the pull request, and reviewers approve, ask for the pull request to be merged.
     **Note: This merge should be a "Create a merge commit"**
 
-12. Draft a new release on GitHub [here](https://github.com/mysensors/MySensors/releases/new).
+11. Draft a new release on GitHub [here](https://github.com/mysensors/MySensors/releases/new).
     Pick a tag name that matches the release and target 'master'. E.g. 2.2.0 @ master.
 
     Set the title to the same as the tag.
@@ -62,4 +62,4 @@
 
     A list of contributors can be generated with `git log 2.1.1...HEAD --format="%aN" | sort | uniq -c` where 2.1.1 is the tag for the last release.
 
-13. Delete the release branch (using command line or at https://github.com/mysensors/MySensors/branches )
+12. Delete the release branch (using command line or at https://github.com/mysensors/MySensors/branches )
