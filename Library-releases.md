@@ -64,7 +64,7 @@
 
     A list of contributors can be generated with `git log 2.1.1...HEAD --format="%aN" | sort | uniq -c` where 2.1.1 is the tag for the last release.
 
-12. Delete the release branch (using command line or at https://github.com/mysensors/MySensors/branches )
+12. Delete the release branch (using command line or at https://github.com/mysensors/MySensors/branches ) and close the pull request on GitHub.
 
 13. Fetch the updates from GitHub:
 
