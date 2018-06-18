@@ -46,8 +46,10 @@
 
 9. Wait for Jenkins to finish building. Jenkins will create a copy+paste friendly changelog when validating the pull request. You can get it by clicking the **Details** link next to the **Toll gate (Release changelog)** status checkpoint.
 
-10. Once Jenkins finishes validating the pull request, and reviewers approve, ask for the pull request to be merged.
-    **Note: This merge should be a "Rebase and merge"**
+10. Once Jenkins finishes validating the pull request, update the master branch:
+    **Note: Do not use GitHub web interface to do this merge**
+
+   `git push upstream HEAD:master --ff-only`
 
 11. Draft a new release on GitHub [here](https://github.com/mysensors/MySensors/releases/new).
     Pick a tag name that matches the release and target 'master'. E.g. 2.2.0 @ master.
