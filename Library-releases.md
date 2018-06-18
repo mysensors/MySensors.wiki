@@ -70,10 +70,16 @@
 
    `git fetch upstream`
 
-14. Create a commit with the next alpha release on development:
- 
+14. Fast-forwared development to include the release
+
    `git checkout upstream/development`
 
+   `git merge upstream/master`
+
+   `git push upstream HEAD`
+
+15. Create a commit with the next alpha release on development:
+ 
    `git checkout -b new-dev`
 
    `new_release=2.2.1-alpha` (change this)
@@ -86,14 +92,14 @@
 
    `sed -i "s/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x[0-9A-FX][0-9A-FX]/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x00/" core/Version.h`
 
-15. Validate that the version has changed in all files:
+16. Validate that the version has changed in all files:
 
    `git diff`
 
-16. Create a commit with the new development version
+17. Create a commit with the new development version
 
    `git commit -am "Development version $new_release"`
 
-17. Push the new version branch and create a PR on GitHub:
+18. Push the new version branch and create a PR on GitHub:
 
    `git push upstream HEAD`
