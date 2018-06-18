@@ -40,7 +40,7 @@
 
 7. Push the merge commit to origin:
 
-   `git push upstream HEAD:release`
+   `git push upstream HEAD`
 
 8. On GitHub, create a pull request from the release branch and make sure it targets _master_ (_development_ is the default).
 
