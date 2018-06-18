@@ -72,7 +72,7 @@
 
 14. Fast-forwared development to include the release
 
-   `git checkout upstream/development`
+   `git checkout development`
 
    `git merge upstream/master`
 
