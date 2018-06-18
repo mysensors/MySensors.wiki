@@ -10,13 +10,13 @@
 
    `git fetch upstream`
 
-3. Merge everything on `development` to a new branch named 'release':
+3. Merge everything on `development` to a new branch named 'release' as a merge commit:
 
    `git checkout remotes/upstream/master`
 
    `git checkout -b release`
 
-   `git merge remotes/upstream/development --ff-only`
+   `git merge remotes/upstream/development --no-ff`
 
 4. Update version info:
 
@@ -34,9 +34,9 @@
 
    `git diff`
 
-6. Commit the changes:
+6. Amend the merge commit with the changes:
 
-   `git commit -am "MySensors $new_release release"`
+   `git commit -am "MySensors $new_release release" --amend`
 
 7. Push the merge commit to origin:
 
@@ -47,7 +47,7 @@
 9. Wait for Jenkins to finish building. Jenkins will create a copy+paste friendly changelog when validating the pull request. You can get it by clicking the **Details** link next to the **Toll gate (Release changelog)** status checkpoint.
 
 10. Once Jenkins finishes validating the pull request, and reviewers approve, ask for the pull request to be merged.
-    **Note: This merge should be a "Create a merge commit"**
+    **Note: This merge should be a "Rebase and merge"**
 
 11. Draft a new release on GitHub [here](https://github.com/mysensors/MySensors/releases/new).
     Pick a tag name that matches the release and target 'master'. E.g. 2.2.0 @ master.
@@ -63,3 +63,35 @@
     A list of contributors can be generated with `git log 2.1.1...HEAD --format="%aN" | sort | uniq -c` where 2.1.1 is the tag for the last release.
 
 12. Delete the release branch (using command line or at https://github.com/mysensors/MySensors/branches )
+
+13. Fetch the updates from GitHub:
+
+   `git fetch upstream`
+
+14. Create a commit with the next alpha release on development:
+ 
+   `git checkout upstream/development`
+
+   `git checkout -b new-dev`
+
+   `new_release=2.2.1-alpha` (change this)
+
+   `old_release=$(grep version library.properties | cut -f2 -d=)`
+
+   `sed -i "s/$old_release/$new_release/" library.json library.properties README.md`
+
+   Validate that MAJOR/MINOR/PATCH values in `core/Version.h` are correctly set.
+
+   `sed -i "s/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x[0-9A-FX][0-9A-FX]/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x00/" core/Version.h`
+
+15. Validate that the version has changed in all files:
+
+   `git diff`
+
+16. Create a commit with the new development version
+
+   `git commit -am "Development version $new_release"`
+
+17. Push the new version bramch and create a PR on GitHub:
+
+   `git push upstream HEAD`
