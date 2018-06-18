@@ -92,6 +92,6 @@
 
    `git commit -am "Development version $new_release"`
 
-17. Push the new version bramch and create a PR on GitHub:
+17. Push the new version branch and create a PR on GitHub:
 
    `git push upstream HEAD`
