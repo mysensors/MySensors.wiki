@@ -88,8 +88,9 @@
 
    `sed -i "s/$old_release/$new_release/" library.json library.properties README.md`
 
-   Validate that MAJOR/MINOR/PATCH values in `core/Version.h` are correctly set.
+   Update MAJOR/MINOR/PATCH values in `core/Version.h`.
 
+   Change prerelease-counter to alpha state
    `sed -i "s/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x[0-9A-FX][0-9A-FX]/MYSENSORS_LIBRARY_VERSION_PRERELEASE_NUMBER\t0x00/" core/Version.h`
 
 16. Validate that the version has changed in all files:
