@@ -49,7 +49,7 @@
 10. Once Jenkins finishes validating the pull request, update the master branch:
     **Note: Do not use GitHub web interface to do this merge**
 
-   `git push upstream HEAD:master --ff-only`
+   `git push upstream HEAD:master`
 
 11. Draft a new release on GitHub [here](https://github.com/mysensors/MySensors/releases/new).
     Pick a tag name that matches the release and target 'master'. E.g. 2.2.0 @ master.
@@ -57,6 +57,8 @@
     Set the title to the same as the tag.
 
     Add some relevant release notes (highlight significant changes).
+
+    Add information from [issues labelled _release-notes_](https://github.com/mysensors/MySensors/pulls?utf8=%E2%9C%93&q=label%3Arelease-notes+) that were merged after the last release
 
     Paste the changelog provided by Jenkins.
 
