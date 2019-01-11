@@ -47,6 +47,10 @@
 9. Wait for Jenkins to finish building. Jenkins will create a copy+paste friendly changelog when validating the pull request. You can get it by clicking the **Details** link next to the **Toll gate (Release changelog)** status checkpoint.
 
 10. Once Jenkins finishes validating the pull request, update the master branch:
+> Note: https://www.mysensors.org/apidocs/index.html does not currently get updated with the new tag.
+> We should probably add a tag in step 10 and push the tag with the commit and adjust step 11 to use the newly created tag.
+> A workaround could be to retrigger the master job, which is done at https://ci.mysensors.org/job/MySensors/job/MySensors/job/master/build?delay=0sec
+
     **Note: Do not use GitHub web interface to do this merge**
 
    `git push upstream HEAD:master`
